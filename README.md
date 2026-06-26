@@ -1,16 +1,23 @@
-# React + Vite
+🩸 BloodLink
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Find a blood donor in minutes, not hours.
 
-Currently, two official plugins are available:
+In an emergency there's no time for paperwork. BloodLink lets anyone 
+search verified donors by blood group and city — no sign-up required — 
+and reach them directly.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Features
 
-## React Compiler
+- 🔐 **Real Google Sign-In** (Firebase Auth)
+- 🗄️ **Firestore database** with proper security rules (only signed-in 
+  users can register; anyone can search)
+- 🔍 **Search donors** by blood group, city, or name
+- 📊 **Donor dashboard** — toggle your own availability anytime
+- 🤖 **3 AI tools** powered by Groq:
+  - Eligibility checker (e.g. "Can I donate if I had a fever?")
+  - Blood compatibility checker
+  - Emergency message drafter (writes a shareable urgent request)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Tech Stack
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React · Vite · Firebase (Auth + Firestore) · Groq API · Deployed on Netlify
