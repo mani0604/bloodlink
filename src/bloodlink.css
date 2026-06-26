@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --bg:        #faf8f6;
+  --surface:   #ffffff;
+  --surface-2: #f4efeb;
+  --ink:       #1b1718;
+  --muted:     #756c68;
+  --faint:     #a89f99;
+  --line:      #e8e1db;
+  --line-strong:#d8cfc8;
+
+  --blood:       oklch(0.52 0.21 24);
+  --blood-deep:  oklch(0.41 0.17 23);
+  --blood-bright:oklch(0.58 0.23 25);
+  --blood-soft:  oklch(0.95 0.030 24);
+  --blood-tint:  oklch(0.97 0.018 24);
+
+  --ok:    oklch(0.55 0.11 150);
+  --ok-soft: oklch(0.95 0.04 150);
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-ui: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 1px 2px rgba(27,23,24,.05), 0 1px 1px rgba(27,23,24,.04);
+  --shadow:    0 4px 18px -6px rgba(27,23,24,.14), 0 2px 6px -3px rgba(27,23,24,.08);
+  --shadow-lg: 0 24px 60px -22px rgba(120,20,30,.30), 0 8px 22px -12px rgba(27,23,24,.16);
+  --maxw: 1180px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: var(--font-ui); font-size: 15px; font-weight: 600;
+  padding: 12px 22px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--blood); color: #fff; box-shadow: 0 6px 18px -7px var(--blood); }
+.btn-primary:hover { background: var(--blood-bright); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--blood); color: var(--blood); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 26px; }
+
+.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.input, .select {
+  font-family: var(--font-ui); font-size: 15.5px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); padding: 12px 14px; width: 100%;
+}
+.input:focus, .select:focus {
+  outline: none; border-color: var(--blood);
+  box-shadow: 0 0 0 3.5px var(--blood-soft);
+}
+
+.drop {
+  position: relative; width: 26px; height: 26px;
+  background: linear-gradient(160deg, var(--blood-bright), var(--blood-deep));
+  border-radius: 50% 50% 50% 0; transform: rotate(45deg);
+  box-shadow: inset -2px -2px 5px rgba(0,0,0,.18), 0 3px 8px -3px var(--blood);
+  flex: none;
+}
+.drop::after {
+  content: ""; position: absolute; top: 26%; left: 24%;
+  width: 30%; height: 30%; border-radius: 50%;
+  background: rgba(255,255,255,.55);
+}
+.drop.beat { animation: beat 1.9s ease-in-out infinite; transform-origin: center; }
+@keyframes beat {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  14% { transform: rotate(45deg) scale(1.12); }
+  28% { transform: rotate(45deg) scale(1); }
+  42% { transform: rotate(45deg) scale(1.07); }
+}
+
+/* ---- Eyebrow label ---- */
+.eyebrow {
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  font-weight: 600; color: var(--blood); margin: 0 0 16px;
+  display: inline-flex; align-items: center; gap: 9px;
+}
+.eyebrow::before {
+  content: ""; width: 22px; height: 1.5px;
+  background: var(--blood); display: inline-block; flex-shrink: 0;
+}
+
+/* ---- Blood-group chip (pill badge inside float-chip) ---- */
+.bg-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 600; font-size: 16px;
+  min-width: 46px; height: 38px; padding: 0 10px; border-radius: 9px;
+  background: var(--blood-soft); color: var(--blood-deep);
+  border: 1px solid color-mix(in oklab, var(--blood) 22%, transparent);
+}
+.bg-chip.sm { min-width: 34px; height: 30px; font-size: 13px; }
+
+/* ---- Availability badge ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px;
+  font-weight: 600; padding: 5px 11px; border-radius: 999px; letter-spacing: .005em;
+}
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.badge.avail { background: var(--ok-soft); color: var(--ok); }
+.badge.avail .dot { background: var(--ok); animation: pulse-dot 2s infinite; }
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 50%, transparent); }
+  70%  { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---- Hero figure: large drop ---- */
+.bigdrop {
+  width: 230px; height: 230px;
+  background: linear-gradient(155deg, var(--blood-bright), var(--blood-deep));
+  border-radius: 50% 50% 50% 0; transform: rotate(45deg); position: relative;
+  box-shadow: var(--shadow-lg),
+    inset -10px -12px 34px rgba(0,0,0,.22),
+    inset 10px 12px 30px rgba(255,255,255,.18);
+}
+.bigdrop::after {
+  content: ""; position: absolute; top: 24%; left: 22%; width: 30%; height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%);
+}
+.bigdrop.hero-pulse {
+  animation: hero-pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/*
+  hero-pulse — double-thump heartbeat rhythm (lub-dub … pause)
+  Total cycle: 1.8 s ≈ 33 complete lub-dub cycles / min, but because
+  each cycle contains two distinct thumps the perceived rate feels like
+  a relaxed 65-70 BPM — matching a resting human heart.
+
+  Timeline inside one 1800 ms cycle:
+    0 ms       → at rest (diastole)
+    144 ms  8% → "lub" peak  — scale 1.06, glow blooms to 60px/20px spread
+    288 ms 16% → brief inter-thump dip — scale 1.01, glow fades
+    468 ms 26% → "dub" peak  — slightly quieter: scale 1.045, glow 48px/16px
+    612 ms 34% → settle back to baseline; glow fully gone
+    612–1800 ms → ~1.2 s of silence (diastole) before the next beat
+
+  Box-shadow layers (consistent count across all keyframes for smooth
+  browser interpolation — no CSS vars, just plain rgba):
+    1. outer drop shadow, dramatic  (animated: depth increases at peaks)
+    2. outer drop shadow, subtle    (animated: lightens slightly at peaks)
+    3. inset shadow — dark side     (static)
+    4. inset highlight — light side (static)
+    5. outer radial glow            (animated: expands/fades with each thump)
+*/
+@keyframes hero-pulse {
+
+  /* ── At rest ── */
+  0%, 100% {
+    transform: rotate(45deg) scale(1);
+    box-shadow:
+      0 24px 60px -22px rgba(120,20,30,.30),
+      0  8px 22px -12px rgba(27,23,24,.16),
+      inset -10px -12px 34px rgba(0,0,0,.22),
+      inset  10px  12px 30px rgba(255,255,255,.18),
+      0 0 0 0 rgba(192,24,42,0);
+  }
+
+  /* ── Lub — first systolic thump ── */
+  8% {
+    transform: rotate(45deg) scale(1.06);
+    box-shadow:
+      0 32px 72px -18px rgba(120,20,30,.44),
+      0 12px 28px -10px rgba(27,23,24,.20),
+      inset -10px -12px 34px rgba(0,0,0,.22),
+      inset  10px  12px 30px rgba(255,255,255,.18),
+      0 0 60px 20px rgba(192,24,42,.16);
+  }
+
+  /* ── Brief dip between thumps ── */
+  16% {
+    transform: rotate(45deg) scale(1.01);
+    box-shadow:
+      0 24px 60px -22px rgba(120,20,30,.30),
+      0  8px 22px -12px rgba(27,23,24,.16),
+      inset -10px -12px 34px rgba(0,0,0,.22),
+      inset  10px  12px 30px rgba(255,255,255,.18),
+      0 0 24px 6px rgba(192,24,42,.06);
+  }
+
+  /* ── Dub — second thump, quieter ── */
+  26% {
+    transform: rotate(45deg) scale(1.045);
+    box-shadow:
+      0 28px 66px -20px rgba(120,20,30,.38),
+      0 10px 24px -11px rgba(27,23,24,.18),
+      inset -10px -12px 34px rgba(0,0,0,.22),
+      inset  10px  12px 30px rgba(255,255,255,.18),
+      0 0 48px 16px rgba(192,24,42,.12);
+  }
+
+  /* ── Settle and hold (diastole starts here) ── */
+  34%, 99% {
+    transform: rotate(45deg) scale(1);
+    box-shadow:
+      0 24px 60px -22px rgba(120,20,30,.30),
+      0  8px 22px -12px rgba(27,23,24,.16),
+      inset -10px -12px 34px rgba(0,0,0,.22),
+      inset  10px  12px 30px rgba(255,255,255,.18),
+      0 0 0 0 rgba(192,24,42,0);
+  }
+}
+
+/* ---- Orbit rings ---- */
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1.5px dashed color-mix(in oklab, var(--blood) 35%, transparent);
+  animation: spin 26s linear infinite;
+}
+.ring.r1 { width: 320px; height: 320px; animation-duration: 60s; }  /* slow: "always searching" */
+.ring.r2 {
+  width: 410px; height: 410px;
+  animation-duration: 90s; animation-direction: reverse;
+  border-style: dotted; opacity: .6;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Float chips ---- */
+.float-chip {
+  position: absolute; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow); border-radius: 999px;
+  padding: 8px 14px 8px 8px;
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13.5px; font-weight: 600;
+  animation: bob 5s ease-in-out infinite;
+}
+.fc1 { top: 40px; left: -6px; }
+.fc2 { bottom: 64px; right: -14px; animation-delay: -2s; }
+.fc3 { bottom: 8px; left: 56px; animation-delay: -3.4s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ---- Feature cards ---- */
+.feat {
+  display: flex; flex-direction: column; padding: 30px; min-height: 220px;
+  cursor: pointer; text-decoration: none; color: inherit;
+  transition: transform .18s ease, box-shadow .25s ease, border-color .2s;
+}
+.feat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in oklab, var(--blood) 30%, var(--line));
+}
+.feat .ic {
+  width: 46px; height: 46px; border-radius: 12px; background: var(--blood-soft);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+}
+.feat .ic .drop { width: 22px; height: 22px; }
+.feat h3 { font-size: 24px; margin-bottom: 9px; }
+.feat p  { color: var(--muted); font-size: 15.5px; flex: 1; }
+.feat .go {
+  margin-top: 18px; font-weight: 600; color: var(--blood); font-size: 14.5px;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: gap .15s ease;
+}
+.feat:hover .go { gap: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .bigdrop.hero-pulse, .float-chip, .badge.avail .dot { animation: none !important; }
+}
